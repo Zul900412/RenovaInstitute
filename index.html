@@ -41,7 +41,7 @@
 }
 </script>
 </head>
-<body class="bg-[#FDFBFA] text-[#54463C] font-sans antialiased overflow-x-hidden">
+<body class="bg-[#FDFBFA] text-[#54463C] font-sans antialiased has-mobile-quick-nav">
 
     <!-- Navegación -->
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
@@ -164,6 +164,32 @@
                         <i class="ph ph-sun-horizon" aria-hidden="true"></i>
                     </figcaption>
                 </figure>
+            </div>
+        </section>
+
+        <section class="editorial-process" aria-labelledby="home-process-title">
+            <div class="editorial-process-inner">
+                <div class="editorial-process-intro">
+                    <p>Un proceso cercano</p>
+                    <h2 id="home-process-title">Cada paso se conversa contigo</h2>
+                </div>
+                <ol class="editorial-process-list">
+                    <li class="editorial-process-step">
+                        <span aria-hidden="true">01</span>
+                        <h3>Escuchamos con atención</h3>
+                        <p>Conocemos lo que estás buscando y lo que necesitas.</p>
+                    </li>
+                    <li class="editorial-process-step">
+                        <span aria-hidden="true">02</span>
+                        <h3>Comprendemos tu contexto</h3>
+                        <p>Exploramos juntos las alternativas disponibles.</p>
+                    </li>
+                    <li class="editorial-process-step">
+                        <span aria-hidden="true">03</span>
+                        <h3>Acordamos próximos pasos</h3>
+                        <p>Avanzamos con claridad, respeto y a tu ritmo.</p>
+                    </li>
+                </ol>
             </div>
         </section>
 
@@ -327,6 +353,32 @@
             </div>
         </section>
 
+        <section class="home-mosaic" aria-labelledby="home-mosaic-title">
+            <div class="home-mosaic-inner">
+                <div class="home-mosaic-heading">
+                    <div>
+                        <p>Un espacio para cada etapa</p>
+                        <h2 id="home-mosaic-title">Explora a tu manera</h2>
+                    </div>
+                    <a href="Tienda.html">Ver opciones <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+                </div>
+                <div class="home-mosaic-grid">
+                    <a class="home-mosaic-card" href="Tienda.html?cat=Personalizados">
+                        <img src="images/renova-acompanamiento.jpg" alt="Espacio cálido y tranquilo para conversar" loading="lazy" decoding="async">
+                        <span>Acompañamiento individual <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+                    </a>
+                    <a class="home-mosaic-card" href="Tienda.html?cat=Grupales">
+                        <img src="images/renova-botanica.jpg" alt="Detalle botánico en un ambiente sereno" loading="lazy" decoding="async">
+                        <span>Aprender en comunidad <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+                    </a>
+                    <a class="home-mosaic-card" href="Tienda.html?cat=Productos">
+                        <img src="images/renova-ambiente.jpg" alt="Interior luminoso con luz natural" loading="lazy" decoding="async">
+                        <span>Guías y recursos <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
         <section id="preguntas" class="px-6 py-14 md:py-16">
             <div class="mx-auto max-w-4xl">
                 <div class="mb-10 text-center">
@@ -418,6 +470,17 @@
                 </div>
             </div>
         </section>
+
+        <section class="closing-cta mx-5" aria-labelledby="home-closing-title">
+            <div class="closing-cta-copy">
+                <p>Cuando quieras dar el siguiente paso</p>
+                <h2 id="home-closing-title">Conversemos sobre lo que necesitas</h2>
+                <span>Escríbenos y te compartiremos información sobre las opciones disponibles.</span>
+            </div>
+            <a href="https://wa.me/573114951646?text=Hola%2C%20quisiera%20conocer%20las%20opciones%20de%20acompa%C3%B1amiento%20disponibles." target="_blank" rel="noopener noreferrer" class="site-button-primary inline-flex items-center gap-2 rounded-full px-6 py-3 font-bold text-white">
+                <i class="ph ph-whatsapp-logo text-xl" aria-hidden="true"></i> Hablemos por WhatsApp
+            </a>
+        </section>
     </main>
 
     <div id="index-cart-overlay" onclick="toggleIndexCart(false)" class="fixed inset-0 z-[180] hidden bg-black/30" aria-hidden="true"></div>
@@ -458,6 +521,11 @@
             </div>
         </div>
     </footer>
+
+    <nav class="mobile-quick-nav" aria-label="Accesos rápidos">
+        <a href="#acompanamientos"><i class="ph ph-heart" aria-hidden="true"></i> Acompañamientos</a>
+        <a href="https://wa.me/573114951646" target="_blank" rel="noopener noreferrer"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i> WhatsApp</a>
+    </nav>
 
     <script>
         let indexCartItems = RenovaCart.read();
