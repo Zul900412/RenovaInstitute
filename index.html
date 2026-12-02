@@ -23,46 +23,8 @@
     <script src="cart-storage.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    <style>
-        html { scroll-behavior: smooth; }
-        section[id] { scroll-margin-top: 6rem; }
-        .fade-in-up {
-            animation: fadeInUp 0.8s ease-out forwards;
-            opacity: 0;
-            transform: translateY(20px);
-        }
-        .delay-100 { animation-delay: 100ms; }
-        .delay-200 { animation-delay: 200ms; }
-        .delay-300 { animation-delay: 300ms; }
-        
-        @keyframes fadeInUp {
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .hero-photo {
-            background-image: linear-gradient(180deg, rgba(38, 28, 23, .04) 35%, rgba(38, 28, 23, .62) 100%), url("images/Fondos/5.jpg");
-            background-position: center;
-            background-size: cover;
-            background-attachment: fixed;
-        }
-        .service-photo {
-            background-position: center;
-            background-size: cover;
-            background-attachment: fixed;
-        }
-        .review-track { scrollbar-width: none; }
-        .review-track::-webkit-scrollbar { display: none; }
-        .review-slide { scroll-snap-align: center; }
-        .review-avatar {
-            background: linear-gradient(145deg, #F4DED4, #DCA38D);
-        }
-        @media (max-width: 767px) {
-            .hero-photo, .service-photo { background-attachment: scroll; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
-        }
-    </style>
+    <link rel="stylesheet" href="renova-theme.css">
+    <script defer src="renova-theme.js"></script>
     <script id="banner-data" type="application/json">
 {
   "activo": true,
@@ -84,93 +46,138 @@
     <!-- Navegación -->
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
-    <header class="bg-white/90 backdrop-blur-md sticky top-0 z-[150] border-b border-gray-100" x-data="{ mobileMenuOpen: false }">
+    <header class="site-header sticky top-0 z-[150] border-b backdrop-blur-md" x-data="{ mobileMenuOpen: false }" @keydown.escape.window="mobileMenuOpen = false">
+        <div class="reading-progress" aria-hidden="true"><span data-scroll-progress></span></div>
         <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
             
-            <a href="#inicio" class="flex items-center gap-3 hover:opacity-80 transition-opacity">
-                <i class="ph ph-brain text-2xl text-[#AA5238]"></i>
+            <a href="#inicio" class="flex items-center gap-3 transition-opacity hover:opacity-80">
+                <i class="brand-mark ph ph-brain text-2xl"></i>
                 <div class="flex flex-col leading-tight">
-                    <span class="text-base font-bold text-[#AA5238]">RENOVA INSTITUTE</span>
-                    <span class="text-[9px] font-medium text-[#54463C]">Centro de salud mental cristiano</span>
+                    <span class="brand-name text-base font-bold">RENOVA INSTITUTE</span>
+                    <span class="brand-caption text-[9px] font-medium">Centro de salud mental cristiano</span>
                 </div>
             </a>
             
-            <div class="hidden lg:flex items-center gap-5 flex-1 justify-end px-4">
-                <a href="#inicio" class="text-sm text-gray-600 hover:text-[#AA5238] font-medium transition-colors">Inicio</a>
-                <a href="#nosotros" class="text-sm text-gray-600 hover:text-[#AA5238] font-medium transition-colors">Nuestra visión</a>
-                <a href="#acompanamientos" class="text-sm text-gray-600 hover:text-[#AA5238] font-medium transition-colors">Acompañamientos</a>
-                <a href="#preguntas" class="text-sm text-gray-600 hover:text-[#AA5238] font-medium transition-colors">Preguntas</a>
-                <a href="#resenas" class="text-sm text-gray-600 hover:text-[#AA5238] font-medium transition-colors">Reseñas</a>
-                <a href="#ubicacion" class="text-sm text-gray-600 hover:text-[#AA5238] font-medium transition-colors">Ubicación</a>
-                <a href="Tienda.html" class="inline-flex items-center gap-2 rounded-full bg-[#AA5238] px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-[#8F402D]">Tienda <i class="ph ph-arrow-up-right"></i></a>
-            </div>
+            <nav aria-label="Navegación principal" class="site-nav hidden lg:flex items-center gap-5 flex-1 justify-end px-4">
+                <a href="#inicio" class="site-nav-link text-sm font-medium">Inicio</a>
+                <a href="#nosotros" class="site-nav-link text-sm font-medium">Nuestra visión</a>
+                <a href="#acompanamientos" class="site-nav-link text-sm font-medium">Acompañamientos</a>
+                <a href="#preguntas" class="site-nav-link text-sm font-medium">Preguntas</a>
+                <a href="#resenas" class="site-nav-link text-sm font-medium">Reseñas</a>
+                <a href="#ubicacion" class="site-nav-link text-sm font-medium">Ubicación</a>
+                <a href="Tienda.html" class="site-button-primary inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold text-white hover:-translate-y-0.5">Tienda <i class="ph ph-arrow-up-right"></i></a>
+            </nav>
 
             <div class="flex items-center gap-4">
                 <button type="button" onclick="toggleIndexCart()" aria-label="Abrir carrito" aria-controls="index-cart-sidebar" aria-expanded="false" class="relative rounded-full border border-[#E8D8CF] p-2 text-[#54463C] transition hover:border-[#AA5238] hover:text-[#AA5238]">
                     <i class="ph ph-shopping-cart text-2xl"></i>
                     <span id="index-cart-badge" class="absolute -right-1 -top-1 hidden min-w-5 rounded-full bg-[#AA5238] px-1.5 py-0.5 text-[10px] font-bold text-white">0</span>
                 </button>
-                <button @click="mobileMenuOpen = !mobileMenuOpen" class="block lg:hidden text-[#54463C] p-2">
+                <button type="button" @click="mobileMenuOpen = !mobileMenuOpen" :aria-expanded="mobileMenuOpen.toString()" :aria-label="mobileMenuOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'" aria-controls="index-mobile-menu" class="block lg:hidden rounded-full p-2 text-[#54463C] hover:bg-[#EFE5D8]">
                     <i class="ph text-2xl" :class="mobileMenuOpen ? 'ph-x' : 'ph-list'"></i>
                 </button>
             </div>
         </div>
 
-        <div x-show="mobileMenuOpen" style="display: none;" class="lg:hidden bg-white border-b absolute w-full shadow-lg p-4 z-[140]">
-            <a href="#inicio" @click="mobileMenuOpen = false" class="block py-3 border-b text-gray-600 font-medium">Inicio</a>
-            <a href="#nosotros" @click="mobileMenuOpen = false" class="block py-3 border-b text-gray-600 font-medium">Nuestra visión</a>
-            <a href="#acompanamientos" @click="mobileMenuOpen = false" class="block py-3 border-b text-gray-600 font-medium">Acompañamientos</a>
-            <a href="#preguntas" @click="mobileMenuOpen = false" class="block py-3 border-b text-gray-600 font-medium">Preguntas</a>
-            <a href="#resenas" @click="mobileMenuOpen = false" class="block py-3 border-b text-gray-600 font-medium">Reseñas</a>
-            <a href="#ubicacion" @click="mobileMenuOpen = false" class="block py-3 border-b text-gray-600 font-medium">Ubicación</a>
-            <a href="Tienda.html" @click="mobileMenuOpen = false" class="mt-3 flex items-center justify-center gap-2 rounded-full bg-[#AA5238] px-5 py-3 font-bold text-white transition-colors hover:bg-[#8F402D]">Ir a la tienda <i class="ph ph-arrow-up-right"></i></a>
-        </div>
+        <nav id="index-mobile-menu" x-show="mobileMenuOpen" x-transition.opacity style="display: none;" class="site-mobile-menu absolute z-[140] w-full border-b p-4 lg:hidden" aria-label="Navegación móvil">
+            <a href="#inicio" @click="mobileMenuOpen = false" class="site-nav-link block border-b border-[#E6DBCF] py-3 font-medium">Inicio</a>
+            <a href="#nosotros" @click="mobileMenuOpen = false" class="site-nav-link block border-b border-[#E6DBCF] py-3 font-medium">Nuestra visión</a>
+            <a href="#acompanamientos" @click="mobileMenuOpen = false" class="site-nav-link block border-b border-[#E6DBCF] py-3 font-medium">Acompañamientos</a>
+            <a href="#preguntas" @click="mobileMenuOpen = false" class="site-nav-link block border-b border-[#E6DBCF] py-3 font-medium">Preguntas</a>
+            <a href="#resenas" @click="mobileMenuOpen = false" class="site-nav-link block border-b border-[#E6DBCF] py-3 font-medium">Reseñas</a>
+            <a href="#ubicacion" @click="mobileMenuOpen = false" class="site-nav-link block py-3 font-medium">Ubicación</a>
+            <a href="Tienda.html" @click="mobileMenuOpen = false" class="site-button-primary mt-3 flex items-center justify-center gap-2 rounded-full px-5 py-3 font-bold text-white">Ir a la tienda <i class="ph ph-arrow-up-right"></i></a>
+        </nav>
     </header>
 
     <main>
-        <section id="inicio" class="bg-[#F8ECE6] px-5 py-8 md:px-8 md:py-12 lg:py-16">
-            <div class="mx-auto grid max-w-7xl items-stretch gap-6 lg:grid-cols-2 lg:gap-10">
-                <div class="hero-photo relative flex min-h-[430px] items-end overflow-hidden rounded-[2rem] shadow-xl md:min-h-[590px]">
-                    <div class="relative z-10 w-full p-6 md:p-10">
-                        <span class="mb-4 inline-flex items-center gap-2 rounded-full bg-white/90 px-4 py-2 text-xs font-bold uppercase tracking-widest text-[#54463C]">
-                            <i class="ph ph-sparkle text-lg text-[#AA5238]"></i> Un primer paso, sin costo
-                        </span>
-                        <a href="https://wa.me/573114951646?text=Hola%2C%20quisiera%20solicitar%20mi%20primera%20sesi%C3%B3n%20gratis.%20%C2%BFMe%20comparten%20informaci%C3%B3n%20sobre%20disponibilidad%3F" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#AA5238] px-6 py-4 text-center text-base font-bold text-white shadow-lg transition hover:-translate-y-1 hover:bg-[#8F402D] focus:outline-none focus:ring-4 focus:ring-white/70 md:w-auto md:px-8">
-                            <i class="ph ph-whatsapp-logo text-2xl"></i>
-                            Solicita tu primera sesión gratis
+        <section id="inicio" class="site-hero site-hero--home px-5 py-5 md:px-8 md:py-7">
+            <div class="hero-feature mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-[1.05fr_.95fr]">
+                <div class="hero-copy flex flex-col justify-center" data-reveal>
+                    <p class="hero-kicker mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-[.2em]">
+                        <span class="h-px w-8 bg-[#AA5238]"></span> Centro de salud mental cristiano
+                    </p>
+                    <h1 class="editorial-heading mb-6 max-w-2xl text-4xl leading-[1.08] sm:text-5xl xl:text-6xl">
+                        Fe, ciencia y acompañamiento para cada etapa de la vida.
+                    </h1>
+                    <p class="hero-description mb-7 max-w-xl text-lg leading-relaxed">
+                        Un espacio profesional para explorar tus emociones, tus relaciones y tus desafíos con respeto, herramientas basadas en evidencia y una visión bíblica.
+                    </p>
+                    <div class="hero-values mb-8 flex flex-wrap gap-3 text-sm font-medium">
+                        <span class="rounded-full border px-4 py-2"><i class="ph ph-heart"></i> Acompañamiento cercano</span>
+                        <span class="rounded-full border px-4 py-2"><i class="ph ph-book-open-text"></i> Principios bíblicos</span>
+                    </div>
+                    <div class="flex flex-col items-start gap-4">
+                        <a href="https://wa.me/573114951646?text=Hola%2C%20quisiera%20solicitar%20mi%20primera%20sesi%C3%B3n%20gratis.%20%C2%BFMe%20comparten%20informaci%C3%B3n%20sobre%20disponibilidad%3F" target="_blank" rel="noopener noreferrer" class="site-button-primary inline-flex w-full items-center justify-center gap-3 rounded-full px-6 py-4 text-center text-base font-bold text-white shadow-lg hover:-translate-y-1 sm:w-auto sm:whitespace-nowrap md:px-8">
+                            <i class="ph ph-whatsapp-logo text-2xl"></i> Solicita tu primera sesión gratis
+                        </a>
+                        <a href="#acompanamientos" class="hero-text-link inline-flex items-center gap-2 font-bold hover:gap-3">
+                        Explora nuestros acompañamientos <i class="ph ph-arrow-down"></i>
                         </a>
                     </div>
                 </div>
-
-                <div class="flex flex-col justify-center px-2 py-8 md:px-8 lg:py-12">
-                    <p class="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-[.2em] text-[#AA5238]">
-                        <span class="h-px w-8 bg-[#AA5238]"></span> Centro de salud mental cristiano
-                    </p>
-                    <h1 class="mb-6 text-4xl font-black leading-[1.08] tracking-tight text-[#3E332D] sm:text-5xl xl:text-6xl">
-                        Fe, ciencia y acompañamiento para cada etapa de la vida.
-                    </h1>
-                    <p class="mb-7 max-w-xl text-lg leading-relaxed text-[#65574F]">
-                        Un espacio profesional para explorar tus emociones, tus relaciones y tus desafíos con respeto, herramientas basadas en evidencia y una visión bíblica.
-                    </p>
-                    <div class="mb-8 flex flex-wrap gap-3 text-sm font-medium text-[#54463C]">
-                        <span class="rounded-full border border-[#D9B7A8] bg-white/70 px-4 py-2"><i class="ph ph-heart text-[#AA5238]"></i> Acompañamiento cercano</span>
-                        <span class="rounded-full border border-[#D9B7A8] bg-white/70 px-4 py-2"><i class="ph ph-book-open-text text-[#AA5238]"></i> Principios bíblicos</span>
+                <nav class="hero-pathways" aria-labelledby="hero-pathways-title" data-reveal>
+                    <div class="hero-pathways-heading">
+                        <p class="hero-pathways-kicker">Explora tus opciones</p>
+                        <h2 id="hero-pathways-title" class="hero-pathways-title">¿Por dónde quieres empezar?</h2>
+                        <span class="hero-pathways-hint" aria-hidden="true">Desliza para explorar <i class="ph ph-arrow-right"></i></span>
                     </div>
-                    <a href="#acompanamientos" class="inline-flex items-center gap-2 self-start font-bold text-[#AA5238] hover:gap-3">
-                        Explora nuestros acompañamientos <i class="ph ph-arrow-down"></i>
-                    </a>
-                </div>
+                    <ul class="hero-pathway-grid" aria-label="Opciones de acompañamiento y recursos" tabindex="0">
+                        <li>
+                            <a href="Tienda.html?cat=Personalizados" class="hero-pathway">
+                                <img class="hero-pathway-image" src="images/renova-acompanamiento.jpg" alt="" loading="lazy" decoding="async">
+                                <span class="hero-pathway-number" aria-hidden="true">01</span>
+                                <span class="hero-pathway-copy"><strong>Acompañamiento individual</strong><small>Un espacio a tu medida.</small></span>
+                                <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="Tienda.html?cat=Grupales" class="hero-pathway">
+                                <img class="hero-pathway-image" src="images/renova-botanica.jpg" alt="" loading="lazy" decoding="async">
+                                <span class="hero-pathway-number" aria-hidden="true">02</span>
+                                <span class="hero-pathway-copy"><strong>Grupos y talleres</strong><small>Aprender en comunidad.</small></span>
+                                <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="Tienda.html?cat=Servicios" class="hero-pathway">
+                                <img class="hero-pathway-image" src="images/renova-ambiente.jpg" alt="" loading="lazy" decoding="async">
+                                <span class="hero-pathway-number" aria-hidden="true">03</span>
+                                <span class="hero-pathway-copy"><strong>Acompañamiento de pareja</strong><small>Conversar y fortalecer el vínculo.</small></span>
+                                <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="Tienda.html?cat=Productos" class="hero-pathway">
+                                <img class="hero-pathway-image" src="images/Promocional tarjetas.jpg" alt="" loading="lazy" decoding="async">
+                                <span class="hero-pathway-number" aria-hidden="true">04</span>
+                                <span class="hero-pathway-copy"><strong>Guías y recursos</strong><small>Explorar a tu propio ritmo.</small></span>
+                                <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+                <figure class="hero-scene" data-reveal>
+                    <img src="images/renova-ambiente.jpg" alt="Sala luminosa con sofá, plantas y luz natural; imagen de referencia" fetchpriority="high" decoding="async">
+                    <figcaption class="hero-scene-caption">
+                        <span>Imagen de referencia · ambiente de calma y escucha</span>
+                        <i class="ph ph-sun-horizon" aria-hidden="true"></i>
+                    </figcaption>
+                </figure>
             </div>
         </section>
 
-        <section id="nosotros" class="px-6 py-20 md:py-24">
-            <div class="mx-auto max-w-4xl text-center">
-                <span class="text-xs font-bold uppercase tracking-[.2em] text-[#AA5238]">Lo que creemos</span>
-                <h2 class="mt-3 text-3xl font-bold text-[#3E332D] sm:text-4xl">Dios en el centro de nuestra visión</h2>
-                <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-[#65574F]">
+        <section id="nosotros" class="px-6 py-14 md:py-16">
+            <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
+                <div data-reveal>
+                    <span class="text-xs font-bold uppercase tracking-[.2em] text-[#AA5238]">Lo que creemos</span>
+                    <h2 class="mt-3 text-3xl sm:text-4xl">Dios en el centro de nuestra visión</h2>
+                    <p class="mt-5 max-w-xl text-lg leading-relaxed text-[#65574F]">
                     Nuestra mirada parte de la Biblia: acompañamos a cada persona con humildad, reconociendo que la vida y la sanidad no están bajo nuestro control.
-                </p>
-                <details class="group mx-auto mt-8 max-w-3xl rounded-2xl border border-[#E8D8CF] bg-white text-left shadow-sm">
+                    </p>
+                </div>
+                <div data-reveal>
+                <details class="belief-card group text-left">
                     <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-bold text-[#54463C] marker:content-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#AA5238] md:px-7">
                         <span class="flex items-center gap-3"><i class="ph ph-book-open-text text-2xl text-[#AA5238]"></i> Conoce nuestra convicción bíblica</span>
                         <i class="ph ph-plus text-xl text-[#AA5238] transition-transform group-open:rotate-45"></i>
@@ -183,14 +190,14 @@
                     </div>
                 </details>
                 <div class="mt-4 grid gap-4 text-left sm:grid-cols-2">
-                    <details class="group rounded-2xl border border-[#E8D8CF] bg-white shadow-sm">
+                    <details class="belief-card group">
                         <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-bold text-[#54463C] marker:content-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#AA5238]">
                             <span class="flex items-center gap-3"><i class="ph ph-compass text-2xl text-[#AA5238]"></i> Nuestra misión</span>
                             <i class="ph ph-plus text-xl text-[#AA5238] transition-transform group-open:rotate-45"></i>
                         </summary>
                         <p class="border-t border-[#F0E7E2] px-5 py-5 leading-relaxed text-[#65574F]">Acompañar con responsabilidad y compasión a personas, parejas y comunidades, ofreciendo herramientas profesionales y una orientación bíblica que reconoce a Dios como soberano sobre toda vida y proceso.</p>
                     </details>
-                    <details class="group rounded-2xl border border-[#E8D8CF] bg-white shadow-sm">
+                    <details class="belief-card group">
                         <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-bold text-[#54463C] marker:content-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#AA5238]">
                             <span class="flex items-center gap-3"><i class="ph ph-eye text-2xl text-[#AA5238]"></i> Nuestra visión</span>
                             <i class="ph ph-plus text-xl text-[#AA5238] transition-transform group-open:rotate-45"></i>
@@ -198,19 +205,36 @@
                         <p class="border-t border-[#F0E7E2] px-5 py-5 leading-relaxed text-[#65574F]">Ser una comunidad de acompañamiento centrada en Dios y fiel a la verdad bíblica, que sirva con excelencia profesional, humildad y esperanza, sin poner al ser humano en el centro ni prometer resultados que solo dependen de la voluntad de Dios.</p>
                     </details>
                 </div>
+                </div>
             </div>
         </section>
 
-        <section id="acompanamientos" class="bg-[#F8F3EF] px-5 py-20 md:px-8 md:py-24">
-            <div class="mx-auto mb-14 max-w-3xl text-center">
+        <section id="acompanamientos" class="service-section bg-[#F8F3EF] px-5 py-14 md:px-8 md:py-16">
+            <div class="mx-auto mb-8 max-w-3xl text-center">
                 <span class="text-xs font-bold uppercase tracking-[.2em] text-[#AA5238]">Cómo podemos acompañarte</span>
                 <h2 class="mt-3 text-3xl font-bold text-[#3E332D] sm:text-4xl">Un espacio para avanzar a tu ritmo</h2>
                 <p class="mt-4 leading-relaxed text-[#65574F]">Conoce las distintas alternativas y encuentra la que mejor responda a tu momento.</p>
             </div>
 
-            <div class="mx-auto grid max-w-7xl items-stretch gap-6 lg:grid-cols-2 lg:gap-10">
-                <div class="service-photo relative min-h-[300px] overflow-hidden rounded-[2rem] shadow-lg md:min-h-[390px]" style="background-image: url('images/Fondos/12.jpg')" role="img" aria-label="Ilustración de una figura tejida representando emociones"></div>
-                <article class="flex flex-col justify-center rounded-[2rem] bg-white p-7 shadow-sm md:p-10">
+            <div class="service-explorer mx-auto max-w-7xl" data-service-explorer>
+                <div class="service-tabs" role="tablist" aria-label="Explora nuestros acompañamientos">
+                    <button id="service-tab-01" class="service-tab" type="button" role="tab" aria-selected="true" aria-controls="service-panel-01" tabindex="0" data-service-tab>
+                        <span class="service-tab-number">01</span><span>A tu medida</span><i class="ph ph-arrow-up-right"></i>
+                    </button>
+                    <button id="service-tab-02" class="service-tab" type="button" role="tab" aria-selected="false" aria-controls="service-panel-02" tabindex="-1" data-service-tab>
+                        <span class="service-tab-number">02</span><span>En comunidad</span><i class="ph ph-arrow-up-right"></i>
+                    </button>
+                    <button id="service-tab-03" class="service-tab" type="button" role="tab" aria-selected="false" aria-controls="service-panel-03" tabindex="-1" data-service-tab>
+                        <span class="service-tab-number">03</span><span>En pareja</span><i class="ph ph-arrow-up-right"></i>
+                    </button>
+                    <button id="service-tab-04" class="service-tab" type="button" role="tab" aria-selected="false" aria-controls="service-panel-04" tabindex="-1" data-service-tab>
+                        <span class="service-tab-number">04</span><span>Recursos</span><i class="ph ph-arrow-up-right"></i>
+                    </button>
+                </div>
+                <div class="service-panels">
+            <div id="service-panel-01" class="service-panel mx-auto grid max-w-7xl items-stretch gap-6 lg:grid-cols-2 lg:gap-10" role="tabpanel" aria-label="Acompañamientos personalizados" data-service-panel>
+                <div class="service-photo service-photo--clay" aria-hidden="true" data-reveal></div>
+                <article class="site-card flex flex-col justify-center p-7 md:p-10" data-reveal>
                     <span class="mb-3 text-xs font-bold uppercase tracking-widest text-[#AA5238]">01 · A tu medida</span>
                     <h3 class="mb-4 text-3xl font-bold text-[#3E332D]">Acompañamientos personalizados</h3>
                     <p class="mb-6 leading-relaxed text-[#65574F]">Encuentros individuales para comprender tus necesidades y trabajar objetivos concretos con orientación profesional y herramientas prácticas.</p>
@@ -229,8 +253,8 @@
                 </article>
             </div>
 
-            <div class="mx-auto mt-8 grid max-w-7xl items-stretch gap-6 lg:grid-cols-2 lg:gap-10">
-                <article class="order-2 flex flex-col justify-center rounded-[2rem] bg-white p-7 shadow-sm lg:order-1 md:p-10">
+            <div id="service-panel-02" class="service-panel mx-auto mt-8 grid max-w-7xl items-stretch gap-6 lg:grid-cols-2 lg:gap-10" role="tabpanel" aria-label="Acompañamientos grupales" data-service-panel>
+                <article class="site-card order-2 flex flex-col justify-center p-7 lg:order-1 md:p-10" data-reveal>
                     <span class="mb-3 text-xs font-bold uppercase tracking-widest text-[#AA5238]">02 · En comunidad</span>
                     <h3 class="mb-4 text-3xl font-bold text-[#3E332D]">Acompañamientos grupales</h3>
                     <p class="mb-6 leading-relaxed text-[#65574F]">Espacios de aprendizaje compartido para desarrollar recursos emocionales y relacionales junto a otras personas.</p>
@@ -247,12 +271,12 @@
                     </div>
                     <a href="Tienda.html?cat=Grupales" class="inline-flex items-center gap-2 self-start rounded-full bg-[#AA5238] px-6 py-3 font-bold text-white transition hover:bg-[#8F402D]">Ver grupos y talleres <i class="ph ph-arrow-right"></i></a>
                 </article>
-                <div class="service-photo order-1 min-h-[300px] rounded-[2rem] shadow-lg lg:order-2 md:min-h-[390px]" style="background-image: url('images/Fondos/3.jpg')" role="img" aria-label="Ilustración de una figura tejida representando emociones"></div>
+                <div class="service-photo service-photo--sage order-1 lg:order-2" aria-hidden="true" data-reveal></div>
             </div>
 
-            <div class="mx-auto mt-8 grid max-w-7xl items-stretch gap-6 lg:grid-cols-2 lg:gap-10">
-                <div class="service-photo relative min-h-[300px] overflow-hidden rounded-[2rem] shadow-lg md:min-h-[390px]" style="background-image: url('images/Fondos/4.jpg')" role="img" aria-label="Ilustración de una figura tejida representando emociones"></div>
-                <article class="flex flex-col justify-center rounded-[2rem] bg-white p-7 shadow-sm md:p-10">
+            <div id="service-panel-03" class="service-panel mx-auto mt-8 grid max-w-7xl items-stretch gap-6 lg:grid-cols-2 lg:gap-10" role="tabpanel" aria-label="Acompañamiento de pareja" data-service-panel>
+                <div class="service-photo service-photo--sand" aria-hidden="true" data-reveal></div>
+                <article class="site-card flex flex-col justify-center p-7 md:p-10" data-reveal>
                     <span class="mb-3 text-xs font-bold uppercase tracking-widest text-[#AA5238]">03 · Construir juntos</span>
                     <h3 class="mb-4 text-3xl font-bold text-[#3E332D]">Acompañamiento de pareja</h3>
                     <p class="mb-6 leading-relaxed text-[#65574F]">Un lugar para conversar, comprender patrones de comunicación y explorar nuevas herramientas para la relación, con respeto por la historia de ambos.</p>
@@ -271,33 +295,39 @@
                 </article>
             </div>
 
-            <div class="mx-auto mt-8 grid max-w-7xl items-stretch gap-6 lg:grid-cols-2 lg:gap-10">
-                <article class="order-2 flex flex-col justify-center rounded-[2rem] bg-white p-7 shadow-sm lg:order-1 md:p-10">
+            <div id="service-panel-04" class="service-panel mx-auto mt-8 grid max-w-7xl items-stretch gap-6 lg:grid-cols-2 lg:gap-10" role="tabpanel" aria-label="Recursos para tu proceso" data-service-panel>
+                <article class="site-card order-2 flex flex-col justify-center p-7 lg:order-1 md:p-10" data-reveal>
                     <span class="mb-3 text-xs font-bold uppercase tracking-widest text-[#AA5238]">04 · Para explorar y practicar</span>
                     <h3 class="mb-4 text-3xl font-bold text-[#3E332D]">Recursos para tu proceso</h3>
                     <p class="mb-6 leading-relaxed text-[#65574F]">Guías, tests y materiales prácticos para aprender y reflexionar a tu propio ritmo, en casa o como complemento de un acompañamiento.</p>
                     <div class="mb-8 grid gap-3 sm:grid-cols-2">
                         <a href="Tienda.html?cat=Productos&amp;detalle=P-004" class="group rounded-2xl border border-[#E8D8CF] p-4 transition hover:-translate-y-1 hover:border-[#AA5238] hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#AA5238]">
+                            <img src="images/Portada Ebook.jpg" alt="Portada del libro ¿Cómo sanar cuando el tiempo no arregló nada?" loading="lazy" decoding="async" class="resource-image mb-4">
                             <i class="ph ph-book-open-text text-2xl text-[#AA5238]"></i><h4 class="mt-2 font-bold text-[#3E332D]">Libro: ¿Cómo sanar?</h4><p class="mt-1 text-sm leading-relaxed text-[#65574F]">Una invitación a comprender pensamientos, emociones y hábitos.</p><span class="mt-3 inline-flex items-center gap-1 text-sm font-bold text-[#AA5238]">Ver detalles <i class="ph ph-arrow-right transition group-hover:translate-x-1"></i></span>
                         </a>
                         <a href="Tienda.html?cat=Productos&amp;detalle=P-006" class="group rounded-2xl border border-[#E8D8CF] p-4 transition hover:-translate-y-1 hover:border-[#AA5238] hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#AA5238]">
+                            <img src="images/Promocional kit propósito.jpg" alt="Muestra del kit Proyecto Propósito" loading="lazy" decoding="async" class="resource-image mb-4">
                             <i class="ph ph-map-trifold text-2xl text-[#AA5238]"></i><h4 class="mt-2 font-bold text-[#3E332D]">Proyecto Propósito</h4><p class="mt-1 text-sm leading-relaxed text-[#65574F]">Material práctico para explorar dones, valores y proyectos.</p><span class="mt-3 inline-flex items-center gap-1 text-sm font-bold text-[#AA5238]">Ver detalles <i class="ph ph-arrow-right transition group-hover:translate-x-1"></i></span>
                         </a>
                         <a href="Tienda.html?cat=Productos&amp;detalle=P-007" class="group rounded-2xl border border-[#E8D8CF] p-4 transition hover:-translate-y-1 hover:border-[#AA5238] hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#AA5238] sm:col-span-2">
+                            <img src="images/Promocional tarjetas.jpg" alt="Muestra del recurso A solas con Jesús" loading="lazy" decoding="async" class="resource-image mb-4">
                             <i class="ph ph-sparkle text-2xl text-[#AA5238]"></i><h4 class="mt-2 font-bold text-[#3E332D]">A solas con Jesús</h4><p class="mt-1 text-sm leading-relaxed text-[#65574F]">30 días de tarjetas imprimibles para reflexionar y orar.</p><span class="mt-3 inline-flex items-center gap-1 text-sm font-bold text-[#AA5238]">Ver detalles <i class="ph ph-arrow-right transition group-hover:translate-x-1"></i></span>
                         </a>
                     </div>
                     <a href="Tienda.html?cat=Productos" class="inline-flex items-center gap-2 self-start rounded-full bg-[#AA5238] px-6 py-3 font-bold text-white transition hover:bg-[#8F402D]">Explorar recursos <i class="ph ph-arrow-right"></i></a>
                 </article>
-                <div class="service-photo order-1 min-h-[300px] rounded-[2rem] shadow-lg lg:order-2 md:min-h-[390px]" style="background-image: url('images/Fondos/10.jpg')" role="img" aria-label="Ilustración de una figura tejida representando emociones"></div>
+                <div class="service-photo service-photo--olive order-1 lg:order-2" aria-hidden="true" data-reveal></div>
             </div>
 
-            <div class="mt-12 text-center">
+                </div>
+            </div>
+
+            <div class="mt-8 text-center">
                 <a href="Tienda.html" class="inline-flex items-center gap-2 rounded-full border-2 border-[#AA5238] px-7 py-3 font-bold text-[#AA5238] transition hover:bg-[#AA5238] hover:text-white">Ver catálogo completo <i class="ph ph-arrow-right"></i></a>
             </div>
         </section>
 
-        <section id="preguntas" class="px-6 py-20 md:py-24">
+        <section id="preguntas" class="px-6 py-14 md:py-16">
             <div class="mx-auto max-w-4xl">
                 <div class="mb-10 text-center">
                     <span class="text-xs font-bold uppercase tracking-[.2em] text-[#AA5238]">Antes de empezar</span>
@@ -305,23 +335,23 @@
                     <p class="mt-4 text-[#65574F]">Abre las preguntas que quieras consultar.</p>
                 </div>
                 <div class="space-y-3">
-                    <details class="group rounded-2xl border border-[#E8D8CF] bg-white p-5 shadow-sm">
+                    <details class="site-faq group p-5">
                         <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-[#54463C] marker:content-none"><span>¿Cómo solicito la primera sesión gratuita?</span><i class="ph ph-plus text-xl text-[#AA5238] transition-transform group-open:rotate-45"></i></summary>
                         <p class="pt-4 leading-relaxed text-[#65574F]">Pulsa el botón de WhatsApp y escríbenos. Te compartiremos la disponibilidad y la información necesaria para coordinarla. Enviar el mensaje no confirma una reserva ni un pago.</p>
                     </details>
-                    <details class="group rounded-2xl border border-[#E8D8CF] bg-white p-5 shadow-sm">
+                    <details class="site-faq group p-5">
                         <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-[#54463C] marker:content-none"><span>¿Cómo sé qué tipo de acompañamiento elegir?</span><i class="ph ph-plus text-xl text-[#AA5238] transition-transform group-open:rotate-45"></i></summary>
                         <p class="pt-4 leading-relaxed text-[#65574F]">Puedes contarnos qué estás buscando por WhatsApp. Revisaremos contigo las alternativas disponibles y cuál podría ajustarse mejor a tu necesidad. La solicitud no confirma una reserva ni un pago.</p>
                     </details>
-                    <details class="group rounded-2xl border border-[#E8D8CF] bg-white p-5 shadow-sm">
+                    <details class="site-faq group p-5">
                         <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-[#54463C] marker:content-none"><span>¿Ofrecen espacios para parejas y grupos?</span><i class="ph ph-plus text-xl text-[#AA5238] transition-transform group-open:rotate-45"></i></summary>
                         <p class="pt-4 leading-relaxed text-[#65574F]">Sí. En el catálogo puedes consultar las sesiones de pareja, los acompañamientos grupales y sus fechas o disponibilidad.</p>
                     </details>
-                    <details class="group rounded-2xl border border-[#E8D8CF] bg-white p-5 shadow-sm">
+                    <details class="site-faq group p-5">
                         <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-[#54463C] marker:content-none"><span>¿Se garantiza un resultado o una sanidad?</span><i class="ph ph-plus text-xl text-[#AA5238] transition-transform group-open:rotate-45"></i></summary>
                         <p class="pt-4 leading-relaxed text-[#65574F]">No. Cada proceso es distinto y no prometemos resultados clínicos o espirituales. Creemos que Dios es soberano; el acompañamiento ofrece escucha y herramientas, no garantías.</p>
                     </details>
-                    <details class="group rounded-2xl border border-[#E8D8CF] bg-white p-5 shadow-sm">
+                    <details class="site-faq group p-5">
                         <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-[#54463C] marker:content-none"><span>¿El acompañamiento reemplaza la atención médica o psicológica?</span><i class="ph ph-plus text-xl text-[#AA5238] transition-transform group-open:rotate-45"></i></summary>
                         <p class="pt-4 leading-relaxed text-[#65574F]">No. Los recursos espirituales y educativos no sustituyen la evaluación ni el tratamiento de profesionales de salud. Si necesitas atención clínica, consulta con un profesional cualificado.</p>
                     </details>
@@ -329,7 +359,7 @@
             </div>
         </section>
 
-        <section id="resenas" class="bg-[#F8F3EF] px-5 py-20 md:px-8 md:py-24">
+        <section id="resenas" class="bg-[#F8F3EF] px-5 py-14 md:px-8 md:py-16">
             <div class="mx-auto max-w-7xl">
                 <div class="mb-8 flex flex-col justify-between gap-5 md:flex-row md:items-end">
                     <div>
@@ -347,27 +377,27 @@
                 </p>
                 <div id="review-track" class="review-track flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-4" role="region" aria-label="Carrusel de ejemplos de reseñas" tabindex="0">
                     <article class="review-slide min-w-[88%] rounded-3xl bg-white p-6 shadow-sm sm:min-w-[48%] lg:min-w-[32%]">
-                        <div class="mb-5 flex items-center gap-3"><img src="images/Fondos/12.jpg" alt="Avatar ilustrativo, no corresponde a una cliente" loading="lazy" decoding="async" class="review-avatar h-12 w-12 rounded-full object-cover"><div><p class="font-bold text-[#3E332D]">Perfil de ejemplo 01</p><p class="text-xs font-semibold uppercase tracking-wide text-[#AA5238]">Reseña de demostración</p></div></div>
+                        <div class="mb-5 flex items-center gap-3"><span class="review-mark" aria-hidden="true"><i class="ph ph-leaf"></i></span><div><p class="font-bold text-[#3E332D]">Perfil de ejemplo 01</p><p class="text-xs font-semibold uppercase tracking-wide text-[#AA5238]">Reseña de demostración</p></div></div>
                         <div class="mb-3 text-xl tracking-widest text-[#AA5238]" aria-label="5 estrellas">★★★★★</div>
                         <p class="leading-relaxed text-[#65574F]">“Me sentí escuchada y pude ordenar mis ideas en un espacio respetuoso.”</p>
                     </article>
                     <article class="review-slide min-w-[88%] rounded-3xl bg-white p-6 shadow-sm sm:min-w-[48%] lg:min-w-[32%]">
-                        <div class="mb-5 flex items-center gap-3"><img src="images/Fondos/3.jpg" alt="Avatar ilustrativo, no corresponde a una cliente" loading="lazy" decoding="async" class="review-avatar h-12 w-12 rounded-full object-cover"><div><p class="font-bold text-[#3E332D]">Perfil de ejemplo 02</p><p class="text-xs font-semibold uppercase tracking-wide text-[#AA5238]">Reseña de demostración</p></div></div>
+                        <div class="mb-5 flex items-center gap-3"><span class="review-mark" aria-hidden="true"><i class="ph ph-sun-horizon"></i></span><div><p class="font-bold text-[#3E332D]">Perfil de ejemplo 02</p><p class="text-xs font-semibold uppercase tracking-wide text-[#AA5238]">Reseña de demostración</p></div></div>
                         <div class="mb-3 text-xl tracking-widest text-[#AA5238]" aria-label="5 estrellas">★★★★★</div>
                         <p class="leading-relaxed text-[#65574F]">“Las herramientas prácticas me ayudaron a reflexionar sobre mi comunicación.”</p>
                     </article>
                     <article class="review-slide min-w-[88%] rounded-3xl bg-white p-6 shadow-sm sm:min-w-[48%] lg:min-w-[32%]">
-                        <div class="mb-5 flex items-center gap-3"><img src="images/Fondos/4.jpg" alt="Avatar ilustrativo, no corresponde a una cliente" loading="lazy" decoding="async" class="review-avatar h-12 w-12 rounded-full object-cover"><div><p class="font-bold text-[#3E332D]">Perfil de ejemplo 03</p><p class="text-xs font-semibold uppercase tracking-wide text-[#AA5238]">Reseña de demostración</p></div></div>
+                        <div class="mb-5 flex items-center gap-3"><span class="review-mark" aria-hidden="true"><i class="ph ph-plant"></i></span><div><p class="font-bold text-[#3E332D]">Perfil de ejemplo 03</p><p class="text-xs font-semibold uppercase tracking-wide text-[#AA5238]">Reseña de demostración</p></div></div>
                         <div class="mb-3 text-xl tracking-widest text-[#AA5238]" aria-label="5 estrellas">★★★★★</div>
                         <p class="leading-relaxed text-[#65574F]">“El grupo fue un lugar amable para aprender y escuchar otras perspectivas.”</p>
                     </article>
                     <article class="review-slide min-w-[88%] rounded-3xl bg-white p-6 shadow-sm sm:min-w-[48%] lg:min-w-[32%]">
-                        <div class="mb-5 flex items-center gap-3"><img src="images/Fondos/10.jpg" alt="Avatar ilustrativo, no corresponde a una cliente" loading="lazy" decoding="async" class="review-avatar h-12 w-12 rounded-full object-cover"><div><p class="font-bold text-[#3E332D]">Perfil de ejemplo 04</p><p class="text-xs font-semibold uppercase tracking-wide text-[#AA5238]">Reseña de demostración</p></div></div>
+                        <div class="mb-5 flex items-center gap-3"><span class="review-mark" aria-hidden="true"><i class="ph ph-flower-lotus"></i></span><div><p class="font-bold text-[#3E332D]">Perfil de ejemplo 04</p><p class="text-xs font-semibold uppercase tracking-wide text-[#AA5238]">Reseña de demostración</p></div></div>
                         <div class="mb-3 text-xl tracking-widest text-[#AA5238]" aria-label="5 estrellas">★★★★★</div>
                         <p class="leading-relaxed text-[#65574F]">“Pudimos conversar con más calma y conocer nuevas formas de escucharnos.”</p>
                     </article>
                     <article class="review-slide min-w-[88%] rounded-3xl bg-white p-6 shadow-sm sm:min-w-[48%] lg:min-w-[32%]">
-                        <div class="mb-5 flex items-center gap-3"><img src="images/Fondos/5.jpg" alt="Avatar ilustrativo, no corresponde a una cliente" loading="lazy" decoding="async" class="review-avatar h-12 w-12 rounded-full object-cover"><div><p class="font-bold text-[#3E332D]">Perfil de ejemplo 05</p><p class="text-xs font-semibold uppercase tracking-wide text-[#AA5238]">Reseña de demostración</p></div></div>
+                        <div class="mb-5 flex items-center gap-3"><span class="review-mark" aria-hidden="true"><i class="ph ph-sparkle"></i></span><div><p class="font-bold text-[#3E332D]">Perfil de ejemplo 05</p><p class="text-xs font-semibold uppercase tracking-wide text-[#AA5238]">Reseña de demostración</p></div></div>
                         <div class="mb-3 text-xl tracking-widest text-[#AA5238]" aria-label="5 estrellas">★★★★★</div>
                         <p class="leading-relaxed text-[#65574F]">“Me gustó que el proceso se explicara con claridad y sin promesas.”</p>
                     </article>
@@ -375,7 +405,7 @@
             </div>
         </section>
 
-        <section id="ubicacion" class="px-6 py-20 md:py-24">
+        <section id="ubicacion" class="px-6 py-14 md:py-16">
             <div class="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[.8fr_1.2fr] lg:items-center">
                 <div>
                     <span class="text-xs font-bold uppercase tracking-[.2em] text-[#AA5238]">Visítanos</span>
@@ -409,7 +439,7 @@
     </aside>
 
     <!-- Footer -->
-    <footer class="bg-[#54463C] text-white py-12 px-6">
+    <footer class="site-footer py-12 px-6">
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
             <div class="flex items-center gap-2 text-2xl font-black">
                 <i class="ph ph-brain text-[#AA5238]"></i> Renova <span class="text-[#AA5238]">Institute</span>
@@ -419,6 +449,8 @@
                 <span class="italic text-xs">Centro de salud mental cristiano</span>
             </p>
             <div class="flex gap-4">
+                <a href="Tienda.html" class="inline-flex items-center text-sm text-gray-300 transition hover:text-white">Tienda</a>
+                <a href="#inicio" class="inline-flex items-center gap-1 text-sm text-gray-300 transition hover:text-white">Volver arriba <i class="ph ph-arrow-up"></i></a>
                 <a href="Privacidad.html" class="inline-flex items-center text-sm text-gray-300 transition hover:text-white">Privacidad</a>
                 <a href="https://wa.me/573114951646" target="_blank" rel="noopener noreferrer" aria-label="Escríbenos por WhatsApp" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#AA5238] transition">
                     <i class="ph ph-whatsapp-logo text-xl"></i>
@@ -453,9 +485,10 @@
             container.innerHTML = indexCartItems.length ? indexCartItems.map((product, index) => {
                 const quantity = Math.max(1, Number(product.cantidadSesiones) || 1);
                 const productTotal = (Number(product.precio) || 0) * quantity;
+                    const productImage = product.imagen;
                 return `
                     <div class="flex gap-3 border-b border-gray-100 py-4 first:pt-0">
-                        ${product.imagen ? `<img src="${escaparCarritoHtml(product.imagen)}" alt="" class="h-16 w-16 shrink-0 rounded-lg object-cover">` : '<div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-[#F6F3EE]"><i class="ph ph-book-open text-2xl text-[#AA5238]"></i></div>'}
+                            ${productImage ? `<img src="${escaparCarritoHtml(productImage)}" alt="" class="h-16 w-16 shrink-0 rounded-lg object-cover">` : '<div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-[#F6F3EE]"><i class="ph ph-book-open text-2xl text-[#AA5238]"></i></div>'}
                         <div class="min-w-0 flex-1">
                             <p class="text-sm font-bold text-[#54463C]">${escaparCarritoHtml(product.nombre)}</p>
                             <p class="mt-1 text-xs text-gray-500">${escaparCarritoHtml(product.fechaSeleccionada || 'Recurso')}</p>
@@ -623,9 +656,12 @@
             
             <!-- Sección de Portada -->
             <div class="md:w-5/12 bg-[#F6F3EE] p-8 flex items-center justify-center border-b md:border-b-0 md:border-r border-gray-200">
-                <img :src="config.imagen || 'https://via.placeholder.com/400x600.png?text=Portada+del+Libro'" 
-                     alt="Portada del libro" 
-                     class="max-h-[350px] md:max-h-[500px] w-auto rounded-lg shadow-xl object-cover">
+                <template x-if="config.imagen">
+                    <img :src="config.imagen" alt="Portada del libro" class="max-h-[350px] md:max-h-[500px] w-auto rounded-lg shadow-xl object-contain">
+                </template>
+                <template x-if="!config.imagen">
+                    <div class="book-cover-placeholder" aria-hidden="true"><i class="ph ph-book-open-text"></i><span class="text-xs font-bold uppercase tracking-[.18em]">Un recurso para tu proceso</span></div>
+                </template>
             </div>
             
             <!-- Sección de Contenido y Botones -->
