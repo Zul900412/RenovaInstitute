@@ -311,6 +311,18 @@ section[id],
     box-shadow: 0 16px 36px rgba(62, 51, 45, 0.09);
 }
 
+.service-panel .service-offering-card {
+    background-color: #e7c8b7;
+}
+
+.service-panel .service-offering-card:nth-child(3n + 2) {
+    background-color: #d5dec9;
+}
+
+.service-panel .service-offering-card:nth-child(3n + 3) {
+    background-color: #e8dcc3;
+}
+
 .site-button-primary {
     background: var(--ri-olive-dark);
 }
