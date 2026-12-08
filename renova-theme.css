@@ -145,6 +145,100 @@ section[id],
     display: none;
 }
 
+.store-catalog-backdrop,
+.home-parallax-backdrop {
+    background-color: var(--ri-paper);
+    background-image:
+        linear-gradient(rgba(250, 248, 244, 0.82), rgba(250, 248, 244, 0.82)),
+        url("images/renova-botanica.jpg");
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+.home-parallax-backdrop > .site-hero--home {
+    background: rgba(245, 241, 232, 0.62);
+}
+
+.home-parallax-backdrop > .belief-section {
+    background:
+        radial-gradient(ellipse at 8% 18%, rgba(196, 122, 92, 0.12), transparent 24rem),
+        radial-gradient(ellipse at 92% 78%, rgba(167, 181, 156, 0.22), transparent 26rem),
+        rgba(245, 241, 232, 0.76);
+}
+
+.home-parallax-backdrop > .service-section,
+.home-parallax-backdrop > #resenas {
+    background-color: rgba(248, 243, 239, 0.78) !important;
+}
+
+.home-parallax-backdrop > .home-mosaic {
+    background: rgba(242, 237, 226, 0.76);
+}
+
+.catalog-category-dock {
+    position: sticky;
+    top: calc(5rem + 2px);
+    z-index: 140;
+    padding-block: 0.55rem;
+    border-block: 1px solid rgba(229, 221, 209, 0.8);
+    background: rgba(255, 253, 250, 0.92);
+    box-shadow: 0 8px 18px rgba(62, 51, 45, 0.06);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.catalog-category {
+    margin-bottom: 1.5rem;
+    padding: clamp(1rem, 2.5vw, 1.75rem);
+    border: 1px solid rgba(229, 221, 209, 0.88);
+    border-radius: 1.75rem;
+    background: rgba(255, 253, 250, 0.78);
+    box-shadow: 0 14px 36px rgba(62, 51, 45, 0.07);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.catalog-category-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.1rem;
+}
+
+.catalog-category-heading h2 {
+    margin: 0;
+    color: var(--ri-ink);
+    font-size: clamp(1.35rem, 2.3vw, 1.8rem);
+}
+
+.catalog-category-count {
+    flex: 0 0 auto;
+    color: var(--ri-muted);
+    font-size: 0.8rem;
+}
+
+.catalog-category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+@media (min-width: 768px) and (max-width: 1279px) {
+    .catalog-category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .store-catalog-backdrop,
+    .home-parallax-backdrop {
+        background-attachment: scroll;
+    }
+}
+
 .site-header {
     position: sticky;
     top: 0;
@@ -1375,6 +1469,22 @@ section[id],
 }
 
 @media (max-width: 767px) {
+    .store-catalog-backdrop,
+    .home-parallax-backdrop {
+        background-attachment: scroll;
+        background-position: center;
+    }
+
+    .catalog-category-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+    }
+
+    .catalog-category {
+        padding: 1rem;
+        border-radius: 1.25rem;
+    }
+
     .hero-feature {
         grid-template-areas:
             "copy"
